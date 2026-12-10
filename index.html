@@ -1,53 +1,216 @@
-<!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173f35"><meta name="description" content="RuangUang — pencatat keuangan pribadi offline">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
-<title>RuangUang — Keuangan Pribadi</title>
-<style>
-:root{--g:#173f35;--g2:#28614f;--mint:#e9f2ed;--bg:#f4f7f5;--ink:#202c26;--muted:#748179;--line:#e4ebe6;--red:#b64d49;--gold:#986c22;--white:#fff;--shadow:0 8px 25px #183d3210}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{touch-action:manipulation}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--g);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:24px}.brand{font-size:23px;font-weight:850}.brand small{display:block;font-size:10px;color:#bcd0c6;letter-spacing:1.4px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d7e5dd;text-align:left;padding:11px 13px;border-radius:11px;font-weight:650}.nav button.active,.nav button:hover{background:#ffffff20;color:#fff}.sidefoot{margin-top:auto;color:#bcd0c6;font-size:11px}.main{width:100%;max-width:1500px;margin:auto;padding:25px clamp(15px,3vw,40px)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;font-weight:800}.top h1{font-size:27px;margin:3px 0 0}.period{border:1px solid var(--line);border-radius:11px;background:white;padding:10px;color:var(--ink)}.view{display:none}.view.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:clamp(19px,2vw,27px);font-weight:850;margin-top:7px;overflow-wrap:anywhere}.sub{font-size:11px;color:var(--muted);margin-top:4px}.green{color:var(--g2)}.red{color:var(--red)}.gold{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--g);color:white;font-weight:750}.btn.secondary{background:var(--mint);color:var(--g)}.btn.ghost{background:#f0f3f1;color:var(--ink)}.btn.danger{background:#faeae9;color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel h2{font-size:16px;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 16px}.section-head h2{font-size:22px;margin:0}.account-list{display:grid}.account-row,.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.account-row:last-child,.list-row:last-child{border:0}.muted{font-size:12px;color:var(--muted)}.amount{font-weight:800;font-variant-numeric:tabular-nums}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}.table th{color:var(--muted);font-weight:750;white-space:nowrap}.table td:last-child,.table th:last-child{text-align:right}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.pill{display:inline-block;background:var(--mint);color:var(--g);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800}.warn{background:#fff5df;color:#7b581b;border:1px solid #f0dfb7;padding:11px 12px;border-radius:11px;font-size:12px;margin:10px 0}.progress{height:7px;background:#edf1ee;border-radius:8px;overflow:hidden;margin-top:6px}.progress>i{display:block;height:100%;background:var(--g2)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.filters input,.filters select{border:1px solid var(--line);border-radius:9px;padding:9px;background:white;min-width:130px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:800;color:var(--muted)}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}.field textarea{min-height:65px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#12251fbb;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.modal.open{display:flex}.dialog{background:white;border-radius:17px;padding:20px;width:min(600px,100%);max-height:92vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialoghead h2{margin:0;font-size:19px}.close{border:0;border-radius:8px;padding:7px 10px;background:#eff3f0}.dialogactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#203c32;color:white;padding:11px 16px;border-radius:11px;display:none;z-index:30}.toast.show{display:block}.mobile-nav{display:none}.barline{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:10px 0 4px}.chartbar{height:9px;border-radius:8px;background:#edf1ee;overflow:hidden}.chartbar span{display:block;height:100%;background:var(--g2)}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:18px 14px 88px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.mobile-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:white;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:6}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:2px}.mobile-nav button.active{color:var(--g);font-weight:850}.mobile-nav span{font-size:18px}.top h1{font-size:23px}}
-@media(max-width:520px){.cards{gap:8px}.card{padding:13px}.metric{font-size:18px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.section-head{align-items:flex-start;flex-direction:column}.period{max-width:170px;font-size:11px}}
-</style></head><body>
-<div class="app"><aside class="side"><div class="brand">RuangUang<small>Personal finance tracker</small></div><nav class="nav" id="sideNav"></nav><div class="sidefoot">Offline-first · Data tersimpan di perangkat<br>Backup berkala disarankan</div></aside>
-<main class="main"><header class="top"><div><div class="eyebrow">Keuangan lebih terarah</div><h1 id="pageTitle">Dashboard</h1></div><select class="period" id="periodSelect" aria-label="Periode keuangan"></select></header>
-<section id="dashboard" class="view active">
-<div class="cards">
-<div class="card"><div class="metric-label">Total saldo akun</div><div class="metric" id="mBalance">Rp0</div><div class="sub">Saldo riil seluruh akun</div></div>
-<div class="card"><div class="metric-label">Pemasukan periode ini</div><div class="metric green" id="mIncome">Rp0</div><div class="sub">Tidak termasuk transfer</div></div>
-<div class="card"><div class="metric-label">Pengeluaran periode ini</div><div class="metric red" id="mExpense">Rp0</div><div class="sub">Tidak termasuk transfer</div></div>
-<div class="card"><div class="metric-label">Sisa pemasukan bersih</div><div class="metric" id="mNet">Rp0</div><div class="sub">Pemasukan dikurangi pengeluaran</div></div>
-</div>
-<div class="actions"><button class="btn" onclick="openTx('INCOME')">＋ Pemasukan</button><button class="btn secondary" onclick="openTx('EXPENSE')">－ Pengeluaran</button><button class="btn ghost" onclick="openTx('TRANSFER')">⇄ Transfer</button></div>
-<div class="layout"><section class="panel"><h2>Saldo per akun</h2><div id="dashAccounts" class="account-list"></div></section><section class="panel"><h2>Pengeluaran per kategori</h2><div id="dashCats"></div></section></div>
-<div class="layout" style="margin-top:14px"><section class="panel"><h2>Anggaran periode ini</h2><div id="dashBudgets"></div></section><section class="panel"><h2>Alokasi dana</h2><div id="dashAlloc"></div></section></div>
-<section class="panel" style="margin-top:14px"><h2>Transaksi terbaru</h2><div id="dashRecent" class="tablewrap"></div></section>
-</section>
-<section id="transactions" class="view"><div class="section-head"><h2>Transaksi</h2><button class="btn" onclick="openTx()">＋ Tambah transaksi</button></div><div class="filters"><input type="search" id="txSearch" placeholder="Cari catatan / kategori"><select id="txFilterType"><option value="">Semua jenis</option><option value="INCOME">Pemasukan</option><option value="EXPENSE">Pengeluaran</option><option value="TRANSFER">Transfer</option><option value="OPENING_BALANCE">Saldo awal</option></select><select id="txFilterAccount"><option value="">Semua akun</option></select></div><section class="panel"><div id="txTable" class="tablewrap"></div></section></section>
-<section id="accounts" class="view"><div class="section-head"><h2>Akun</h2><button class="btn" onclick="openAccount()">＋ Tambah akun</button></div><section class="panel"><div id="accountsList"></div></section></section>
-<section id="categories" class="view"><div class="section-head"><h2>Kategori</h2><button class="btn" onclick="openCategory()">＋ Tambah kategori</button></div><section class="panel"><div id="categoriesList"></div></section></section>
-<section id="allocations" class="view"><div class="section-head"><h2>Fund Allocation</h2><button class="btn" onclick="openAllocation()">＋ Alokasi dana</button></div><div class="warn">Alokasi adalah rencana penggunaan uang, bukan pengeluaran. Hubungkan transaksi pengeluaran ke alokasi agar sisa dana terhitung otomatis.</div><section class="panel"><div id="allocationsList"></div></section></section>
-<section id="budgets" class="view"><div class="section-head"><h2>Budgets</h2><button class="btn" onclick="openBudget()">＋ Anggaran</button></div><section class="panel"><div id="budgetsList"></div></section></section>
-<section id="schedules" class="view"><div class="section-head"><h2>Income Schedule</h2><button class="btn" onclick="openSchedule()">＋ Jadwal pemasukan</button></div><div class="warn">Jadwal hanya pengingat/estimasi. Saldo baru bertambah setelah transaksi pemasukan benar-benar dicatat.</div><section class="panel"><div id="schedulesList"></div></section></section>
-<section id="reports" class="view"><div class="section-head"><h2>Laporan</h2><div class="actions" style="margin:0"><button class="btn secondary" onclick="exportReport('csv')">Export CSV</button><button class="btn ghost" onclick="exportReport('xls')">Export Excel</button></div></div><div class="filters"><input type="date" id="reportFrom"><input type="date" id="reportTo"><select id="reportAccount"><option value="">Semua akun</option></select><select id="reportType"><option value="">Semua jenis</option><option value="INCOME">Pemasukan</option><option value="EXPENSE">Pengeluaran</option><option value="TRANSFER">Transfer</option></select><button class="btn" onclick="renderReport()">Terapkan filter</button></div><section class="panel"><div id="reportSummary"></div><div id="reportTable" class="tablewrap"></div></section></section>
-<section id="importexport" class="view"><div class="section-head"><h2>Import / Export</h2></div><div class="layout"><section class="panel"><h2>Import CSV</h2><p class="muted">Format minimal: date, description, debit, credit. Pilih akun tujuan impor. File akan dipreview sebelum disimpan.</p><div class="field"><label>Akun untuk transaksi CSV</label><select id="csvAccount"></select></div><div class="field" style="margin-top:10px"><label>Pilih file CSV</label><input type="file" id="csvFile" accept=".csv,text/csv"></div><div id="csvPreview"></div><div class="actions"><button class="btn" id="csvImportBtn" disabled onclick="commitCSV()">Import transaksi</button></div></section><section class="panel"><h2>Backup & restore</h2><p class="muted">Backup mencakup akun, kategori, transaksi, anggaran, alokasi, jadwal, dan pengaturan.</p><div class="actions"><button class="btn secondary" onclick="backup()">Unduh backup JSON</button><button class="btn ghost" onclick="document.getElementById('restoreInput').click()">Pulihkan backup</button><input id="restoreInput" type="file" accept=".json" hidden onchange="restore(event)"></div><p class="muted">Simpan backup di lokasi lain. Menghapus data Firefox dapat menghapus database lokal.</p></section></div></section>
-<section id="settings" class="view"><div class="section-head"><h2>Pengaturan</h2></div><section class="panel"><h2>Periode keuangan</h2><p class="muted">Periode dimulai tanggal 25 dan berakhir tanggal 24 bulan berikutnya.</p><div class="warn">Gaji akhir bulan dan uang jajan tanggal 25 dibuat sebagai jadwal pengingat. Jadwal tidak otomatis menambah saldo.</div><h2 style="margin-top:22px">Penyimpanan</h2><p class="muted">Database tersimpan di Firefox pada perangkat ini menggunakan IndexedDB. Buat backup sebelum membersihkan data browser atau mengganti perangkat.</p><div class="actions"><button class="btn secondary" onclick="backup()">Backup sekarang</button><button class="btn danger" onclick="resetDemo()">Reset seluruh data</button></div><p class="muted">RuangUang Full · Versi 1.0 · Offline-first</p></section></section>
-</main></div><nav class="mobile-nav" id="mobileNav"></nav>
-<!-- modals -->
-<div class="modal" id="txModal"><div class="dialog"><div class="dialoghead"><h2 id="txHeading">Tambah transaksi</h2><button class="close" onclick="closeModal('txModal')">✕</button></div><form id="txForm"><input id="txId" type="hidden"><div class="formgrid">
-<div class="field"><label>Jenis transaksi</label><select id="txType"><option value="INCOME">Pemasukan</option><option value="EXPENSE">Pengeluaran</option><option value="TRANSFER">Transfer</option><option value="OPENING_BALANCE">Saldo awal</option></select></div>
-<div class="field"><label>Tanggal</label><input type="date" id="txDate" required></div>
-<div class="field" id="txSingle"><label>Akun</label><select id="txAccount"></select></div>
-<div class="field" id="txFromWrap" style="display:none"><label>Dari akun</label><select id="txFrom"></select></div><div class="field" id="txToWrap" style="display:none"><label>Ke akun</label><select id="txTo"></select></div>
-<div class="field" id="txCatWrap"><label>Kategori</label><select id="txCategory"></select></div>
-<div class="field" id="txAllocWrap" style="display:none"><label>Hubungkan ke alokasi (opsional)</label><select id="txAllocation"></select></div>
-<div class="field"><label>Jumlah (Rp)</label><input type="number" id="txAmount" min="1" step="1" required placeholder="150000"></div>
-<div class="field full"><label>Catatan</label><input id="txNote" placeholder="Keterangan transaksi"></div></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('txModal')">Batal</button><button type="submit" class="btn">Simpan transaksi</button></div></form></div></div>
-<div class="modal" id="accountModal"><div class="dialog"><div class="dialoghead"><h2 id="accountHeading">Tambah akun</h2><button class="close" onclick="closeModal('accountModal')">✕</button></div><form id="accountForm"><input id="accountId" type="hidden"><div class="field"><label>Nama akun</label><input id="accountName" required></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('accountModal')">Batal</button><button class="btn">Simpan</button></div></form></div></div>
-<div class="modal" id="categoryModal"><div class="dialog"><div class="dialoghead"><h2 id="categoryHeading">Tambah kategori</h2><button class="close" onclick="closeModal('categoryModal')">✕</button></div><form id="categoryForm"><input id="categoryId" type="hidden"><div class="formgrid"><div class="field"><label>Nama kategori</label><input id="categoryName" required></div><div class="field"><label>Jenis</label><select id="categoryType"><option value="INCOME">Pemasukan</option><option value="EXPENSE">Pengeluaran</option></select></div></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('categoryModal')">Batal</button><button class="btn">Simpan</button></div></form></div></div>
-<div class="modal" id="allocationModal"><div class="dialog"><div class="dialoghead"><h2>Alokasi dana</h2><button class="close" onclick="closeModal('allocationModal')">✕</button></div><form id="allocationForm"><div class="formgrid"><div class="field"><label>Nama / tujuan alokasi</label><input id="allocName" required placeholder="Dana sekolah Cila"></div><div class="field"><label>Jumlah alokasi (Rp)</label><input id="allocAmount" type="number" min="1" required></div><div class="field full"><label>Catatan</label><input id="allocNote"></div></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('allocationModal')">Batal</button><button class="btn">Simpan alokasi</button></div></form></div></div>
-<div class="modal" id="budgetModal"><div class="dialog"><div class="dialoghead"><h2>Anggaran kategori</h2><button class="close" onclick="closeModal('budgetModal')">✕</button></div><form id="budgetForm"><div class="formgrid"><div class="field"><label>Kategori</label><select id="budgetCategory"></select></div><div class="field"><label>Batas anggaran (Rp)</label><input id="budgetAmount" type="number" min="1" required></div><div class="field full"><label>Periode mulai</label><input type="date" id="budgetStart" required></div></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('budgetModal')">Batal</button><button class="btn">Simpan anggaran</button></div></form></div></div>
-<div class="modal" id="scheduleModal"><div class="dialog"><div class="dialoghead"><h2>Jadwal pemasukan</h2><button class="close" onclick="closeModal('scheduleModal')">✕</button></div><form id="scheduleForm"><div class="formgrid"><div class="field"><label>Nama pemasukan</label><input id="scheduleName" required placeholder="Gaji"></div><div class="field"><label>Perkiraan jumlah (Rp)</label><input id="scheduleAmount" type="number" min="0"></div><div class="field"><label>Frekuensi</label><select id="scheduleFreq"><option value="monthly">Bulanan</option><option value="once">Sekali</option></select></div><div class="field"><label>Tanggal setiap bulan</label><input id="scheduleDay" type="number" min="1" max="31" value="25" required></div><div class="field full"><label>Catatan</label><input id="scheduleNote"></div></div><div class="dialogactions"><button type="button" class="btn ghost" onclick="closeModal('scheduleModal')">Batal</button><button class="btn">Simpan jadwal</button></div></form></div></div>
-<div class="toast" id="toast"></div>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="RuangUang – Personal Finance Tracker: pencatatan keuangan pribadi dan keluarga yang bekerja offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RuangUang">
+  <title>RuangUang – Personal Finance Tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Backdrop for mobile/tablet drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation (Desktop persistent, Tablet/Mobile slide-over drawer) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="./icons/icon-192.png" alt="" width="38" height="38">
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">RuangUang</span>
+            <span class="brand-tagline">Personal Finance Tracker</span>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="nav-item active" data-route="home">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-route="transactions">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </span>
+          <span>Transaksi</span>
+        </button>
+        <button type="button" class="nav-item" data-route="allocations">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <span>Alokasi</span>
+        </button>
+        <button type="button" class="nav-item" data-route="budgets">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <span>Budget</span>
+        </button>
+        <button type="button" class="nav-item" data-route="reports">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span>Laporan</span>
+        </button>
+        <button type="button" class="nav-item" data-route="data">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </span>
+          <span>Data</span>
+        </button>
+        <button type="button" class="nav-item" data-route="accounts">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
+          <span>Akun</span>
+        </button>
+        <button type="button" class="nav-item" data-route="categories">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          <span>Kategori</span>
+        </button>
+        <button type="button" class="nav-item" data-route="schedules">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span>Jadwal</span>
+        </button>
+        <button type="button" class="nav-item" data-route="settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span>Setting</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="storageStatusBadge" class="status-pill status-ok">
+          <span class="status-dot"></span>
+          <span id="storageStatusText">Penyimpanan Lokal Aktif</span>
+        </div>
+        <button type="button" id="installPwaBtn" class="btn btn-outline btn-sm hidden">
+          Pasang Aplikasi (PWA)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Buka menu navigasi">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Home</h1>
+            <p id="periodRangeHint" class="page-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="period-picker-wrap">
+            <label for="globalPeriodSelect" class="sr-only">Pilih Periode Keuangan</label>
+            <select id="globalPeriodSelect" class="period-select" aria-label="Pilih Periode Keuangan"></select>
+          </div>
+          <button type="button" id="quickAddTxBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="btn-label">Transaksi</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Update Banner (if new SW version activates) -->
+      <div id="swUpdateBanner" class="update-banner hidden" role="status">
+        <span>Pembaruan RuangUang tersedia. Muat ulang agar versi terbaru aktif.</span>
+        <button type="button" id="reloadAppBtn" class="btn btn-sm btn-primary">Muat Ulang</button>
+      </div>
+
+      <!-- Offline Banner -->
+      <div id="offlineBanner" class="offline-banner hidden" role="status">
+        <span>Mode Offline: Semua data tetap aman tersimpan secara lokal di perangkat ini.</span>
+      </div>
+
+      <!-- Dynamic Page Content -->
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Navigation for Tablet Portrait & Mobile -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Cepat">
+      <button type="button" class="bottom-nav-item active" data-route="home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="transactions">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>Transaksi</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="allocations">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>Alokasi</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="budgets">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Budget</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="bottomMoreBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Judul Modal</h2>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Tutup jendela">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Container (above regular modals) -->
+  <div id="confirmOverlay" class="modal-overlay confirm-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Konfirmasi</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div id="confirmExtra" class="confirm-extra hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="confirmCancelBtn" class="btn btn-ghost">Batal</button>
+          <button type="button" id="confirmOkBtn" class="btn btn-primary">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
