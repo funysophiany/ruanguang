@@ -47,7 +47,20 @@ $('txType').addEventListener('change',updateTxFields);
 $('txForm').addEventListener('submit',async e=>{e.preventDefault();let id=Number($('txId').value)||null,type=$('txType').value,amount=Number($('txAmount').value),date=$('txDate').value;if(!Number.isSafeInteger(amount)||amount<=0){alert('Jumlah harus berupa Rupiah bulat lebih dari nol.');return}let t={type,amount,date,note:$('txNote').value.trim(),createdAt:new Date().toISOString()};if(id)t.id=id;if(type==='TRANSFER'){t.fromId=Number($('txFrom').value);t.toId=Number($('txTo').value);if(t.fromId===t.toId){alert('Akun asal dan tujuan harus berbeda.');return}}else{t.accountId=Number($('txAccount').value);if(['INCOME','EXPENSE'].includes(type))t.categoryId=Number($('txCategory').value);if(type==='EXPENSE'&&$('txAllocation').value)t.allocationId=Number($('txAllocation').value)}
 let S=await state();let prior=id?S.transactions.find(x=>x.id===id):null;if(type==='EXPENSE'&&t.allocationId){let a=S.allocations.find(x=>x.id===t.allocationId);let used=allocationUsed(a,S)-(prior?.allocationId===a.id?prior.amount:0);if(a&&amount+used>a.amount&&!confirm('Pengeluaran ini melebihi sisa alokasi. Tetap simpan?'))return}
 if(type==='TRANSFER'){let bal=balances(S).find(a=>a.id===t.fromId);let available=(bal?.balance||0)+(prior&&prior.type==='TRANSFER'&&prior.fromId===t.fromId?prior.amount:0)-(prior&&prior.type==='TRANSFER'&&prior.toId===t.fromId?prior.amount:0);if(available<amount&&!confirm('Saldo akun asal tidak mencukupi. Tetap simpan?'))return}
-try{if(prior)await put('transactions',t);else await add('transactions',t);closeModal('txModal');toast('Transaksi tersimpan');await render()}catch(err){console.error('Gagal menyimpan transaksi:',err);alert('Transaksi belum tersimpan. '+(err?.message||'Periksa kembali data dan coba lagi.'))}});
+try{
+  if(prior){
+    await put('transactions',t);
+  }else{
+    delete t.id;
+    await add('transactions',t);
+  }
+  closeModal('txModal');
+  toast('Transaksi tersimpan');
+  await render();
+}catch(err){
+  console.error('Gagal menyimpan transaksi:',err);
+  alert('Transaksi belum tersimpan. '+(err?.message||'Periksa kembali data dan coba lagi.'));
+}catch(err){console.error('Gagal menyimpan transaksi:',err);alert('Transaksi belum tersimpan. '+(err?.message||'Periksa kembali data dan coba lagi.'))}});
 function openAccount(id=null){$('accountForm').reset();$('accountId').value='';$('accountHeading').textContent='Tambah akun';if(id){let a=window._state.accounts.find(x=>x.id===id);$('accountId').value=id;$('accountName').value=a.name;$('accountHeading').textContent='Edit akun'}openModal('accountModal')}
 function editAccount(id){openAccount(id)}$('accountForm').addEventListener('submit',async e=>{e.preventDefault();let id=Number($('accountId').value),name=$('accountName').value.trim();if(!name)return;if(id){let a=(await all('accounts')).find(x=>x.id===id);a.name=name;await put('accounts',a)}else await add('accounts',{name,active:true});closeModal('accountModal');toast('Akun tersimpan');render()});
 async function toggleAccount(id){let a=(await all('accounts')).find(x=>x.id===id);a.active=a.active===false;await put('accounts',a);render()}
